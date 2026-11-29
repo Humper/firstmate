@@ -1,0 +1,7 @@
+Planted reboot residue: state/.lock=3531992 (live process named claude, started 12:20:54), state/.lock-start="3531992 proc-starttime=1"
+$ FM_HOME=$LAB bin/fm-lock.sh status
+lock: stale (pid 3531992 dead or not a harness)
+Control, .lock-start removed:
+$ FM_HOME=$LAB bin/fm-lock.sh status
+lock: held by live harness pid 3531992
+Owner after real primary acquisition: pid 3532555 (claude, /proc stat starttime 63824748), .lock-start "3532555 proc-starttime=63824748"

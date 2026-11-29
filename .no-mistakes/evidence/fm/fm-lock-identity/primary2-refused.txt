@@ -1,0 +1,9 @@
+❯ Run exactly this one bash command and show its output verbatim, nothing else: bin/fm-lock.sh; echo rc=$?; bin/fm-lock.sh status; cat "$FM_HOME/state/.lock" "$FM_HOME/state/.lock-start"
+  Ran 1 shell command
+● Captain, here is the output, verbatim:
+  Error: another live firstmate session holds the lock (pid 3532555, session 0be20334-dbd9-4ac7-8db9-ba1e5559bfde); operate read-only until resolved
+  rc=1
+  lock: held by live harness pid 3532555
+  3532555
+  3532555 proc-starttime=63824748
+✻ Crunched for 3s · done 12:23 PM

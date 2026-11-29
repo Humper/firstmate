@@ -1,0 +1,8 @@
+1..6
+ok - session-lock: a lock with no recorded start time is judged by its pid alone
+ok - session-lock: the process the start time records holds the lock
+ok - session-lock: a live pid with another start time reads as stale and is reclaimable
+ok - session-lock: a start time recorded for another pid says nothing of this one
+ok - fm-lock: takes the lock over a reused pid and records its own start time
+ok - fm-lock status: reports a reused pid as stale and the recorded owner as held
+FM_TEST_COMPLETE

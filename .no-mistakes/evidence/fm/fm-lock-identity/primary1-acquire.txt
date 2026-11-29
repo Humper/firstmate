@@ -1,0 +1,10 @@
+❯ Run exactly this one bash command and show its output verbatim, nothing else: bin/fm-lock.sh; echo rc=$?; bin/fm-lock.sh status; echo FM_HOME=$FM_HOME; cat "$FM_HOME/state/.lock"
+  "$FM_HOME/state/.lock-start"
+  Ran 1 shell command
+● Captain, here is the output verbatim:
+  lock acquired: harness pid 3532555
+  rc=0
+  lock: held by live harness pid 3532555
+  FM_HOME=/tmp/fm-lab.OWVRVM
+  3532555
+  3532555 proc-starttime=63824748
