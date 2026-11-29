@@ -1,0 +1,9 @@
+### S1 (re-run, harness kept alive across the status call): acquire, then re-acquire as the same owner
+lock acquired: harness pid 1868434
+.lock-start: 1868434 proc-starttime=65123618; /proc starttime: 65123618
+lock: held by live harness pid 1868434
+lock acquired: harness pid 1868434
+reacquire-exit=0
+1868434 proc-starttime=65123618
+.lock
+.lock-start

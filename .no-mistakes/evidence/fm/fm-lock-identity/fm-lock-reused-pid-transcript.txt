@@ -1,0 +1,31 @@
+### S1: session A (a process named claude) acquires the lock in a fresh lab home
+lock acquired: harness pid 1865163
+exit=0
+lock: 1865163
+.lock-start: 1865163 proc-starttime=65122867
+/proc field22 of 1865163: 65122867  (pid 1865163)
+lock: stale (pid 1865163 dead or not a harness)
+
+### S2: session A still alive; session B tries to take the lock (owner's .lock-start matches) -> must refuse
+.lock=1865296 .lock-start=1865296 proc-starttime=65122878
+lock: held by live harness pid 1865296
+error: another live firstmate session holds the lock (pid 1865296); operate read-only until resolved
+exit=1
+
+### S3: same live pid, but .lock-start records a different (previous-boot) start time -> reused pid reads stale; session B takes over
+.lock=1865296 .lock-start=1865296 proc-starttime=1
+lock: stale (pid 1865296 dead or not a harness)
+lock acquired: harness pid 1865450
+exit=0
+session B pid 1865450; lock now: 1865450; .lock-start now: 1865450 proc-starttime=65122921
+
+### S4: adversarial - .lock-start in ps lstart (wall-clock) form with a different time -> not compared, live owner keeps the lock
+.lock=1865296 .lock-start=1865296 Thu Jan  1 00:00:01 1970
+lock: held by live harness pid 1865296
+error: another live firstmate session holds the lock (pid 1865296); operate read-only until resolved
+exit=1
+
+### S5: adversarial - .lock-start for a different pid -> ignored, live owner keeps the lock
+lock: held by live harness pid 1865296
+error: another live firstmate session holds the lock (pid 1865296); operate read-only until resolved
+exit=1
