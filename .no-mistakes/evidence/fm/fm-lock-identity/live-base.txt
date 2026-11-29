@@ -1,0 +1,26 @@
+=== [base 37c0007e]  lab home /tmp/fm-lab.WpWocW
+--- S1: fresh acquisition by a claude session records its start time
+lock acquired: harness pid 1406086
+  [exit 0] session-pid=1406086
+  files: .lock=1406086 .lock-session=S-first .lock-start=<none>
+--- S2: reboot - .lock names a pid now held by a NEW live claude-named process; .lock-start is the previous boot's
+  stand-in pid 1406235 live start time: proc-starttime=64913588
+  files: .lock=1406235 .lock-session=S-oldboot .lock-start=1406235 proc-starttime=1
+  status: lock: held by live harness pid 1406235
+error: another live firstmate session holds the lock (pid 1406235, session S-oldboot); operate read-only until resolved
+  [exit 1] session-pid=1406272
+  files: .lock=1406235 .lock-session=S-oldboot .lock-start=1406235 proc-starttime=1
+--- S3: adversarial - genuine live owner session holds the lock; a second session must be refused
+  owner output: lock acquired: harness pid 1406413; owner live start: proc-starttime=64913624
+  files: .lock=1406413 .lock-session=S-owner .lock-start=1406235 proc-starttime=1
+  status: lock: held by live harness pid 1406413
+error: another live firstmate session holds the lock (pid 1406413, session S-owner); operate read-only until resolved
+  [exit 1] session-pid=1406673
+  files: .lock=1406413 .lock-session=S-owner .lock-start=1406235 proc-starttime=1
+--- S4: adversarial - a ps-lstart-format record beside the live owner is not compared; owner keeps the lock
+  files: .lock=1406413 .lock-session=S-owner .lock-start=1406413 Thu Jan  1 00:00:01 1970
+  status: lock: held by live harness pid 1406413
+error: another live firstmate session holds the lock (pid 1406413, session S-owner); operate read-only until resolved
+  [exit 1] session-pid=1406847
+  files: .lock=1406413 .lock-session=S-owner .lock-start=1406413 Thu Jan  1 00:00:01 1970
+=== done

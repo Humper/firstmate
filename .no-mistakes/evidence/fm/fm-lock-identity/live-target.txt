@@ -1,0 +1,26 @@
+=== [target] cb90a5e5 lab home /tmp/fm-lab.O5G9LX
+--- S1: fresh acquisition by a claude session records its start time
+lock acquired: harness pid 1404497
+  [exit 0] session-pid=1404497
+  files: .lock=1404497 .lock-session=S-first .lock-start=1404497 proc-starttime=64913036
+--- S2: reboot - .lock names a pid now held by a NEW live claude-named process; .lock-start is the previous boot's
+  stand-in pid 1404656 live start time: proc-starttime=64913052
+  files: .lock=1404656 .lock-session=S-oldboot .lock-start=1404656 proc-starttime=1
+  status: lock: stale (pid 1404656 dead or not a harness)
+lock acquired: harness pid 1404746
+  [exit 0] session-pid=1404746
+  files: .lock=1404746 .lock-session=S-newboot .lock-start=1404746 proc-starttime=64913075
+--- S3: adversarial - genuine live owner session holds the lock; a second session must be refused
+  owner output: lock acquired: harness pid 1405040; owner live start: proc-starttime=64913098
+  files: .lock=1405040 .lock-session=S-owner .lock-start=1405040 proc-starttime=64913098
+  status: lock: held by live harness pid 1405040
+error: another live firstmate session holds the lock (pid 1405040, session S-owner); operate read-only until resolved
+  [exit 1] session-pid=1405452
+  files: .lock=1405040 .lock-session=S-owner .lock-start=1405040 proc-starttime=64913098
+--- S4: adversarial - a ps-lstart-format record beside the live owner is not compared; owner keeps the lock
+  files: .lock=1405040 .lock-session=S-owner .lock-start=1405040 Thu Jan  1 00:00:01 1970
+  status: lock: held by live harness pid 1405040
+error: another live firstmate session holds the lock (pid 1405040, session S-owner); operate read-only until resolved
+  [exit 1] session-pid=1405652
+  files: .lock=1405040 .lock-session=S-owner .lock-start=1405040 Thu Jan  1 00:00:01 1970
+=== done

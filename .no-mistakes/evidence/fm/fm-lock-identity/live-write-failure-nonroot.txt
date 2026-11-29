@@ -1,0 +1,10 @@
+whoami: nobody
+--- S5a: reused pid 1407155 in a read-only .lock: acquisition fails to write line 1
+  files: .lock=1407155 .lock-session=S-old .lock-start=1407155 proc-starttime=1 leftovers=[]
+error: cannot write session lock; operate read-only until resolved
+  [exit 1]
+  files: .lock=1407155 .lock-session=S-old .lock-start=1407155 proc-starttime=1 leftovers=[]
+--- S5b: .lock writable again: the reused pid is still reclaimable
+lock acquired: harness pid 1407404
+  [exit 0]
+  files: .lock=1407404 .lock-session=S-new .lock-start=1407404 proc-starttime=64914496 leftovers=[]

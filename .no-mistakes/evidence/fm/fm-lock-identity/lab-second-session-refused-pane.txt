@@ -1,0 +1,50 @@
+
+ ▐▛███▛█   Claude Code v2.1.332
+▝▜██████▀  Opus 5.5 · Claude Ultra
+ ▝▝   ▝▝   ~/.no-mistakes/worktrees/30e649e39240/01M8MFBNGD6XEJ3XNNQMRZP1JM
+
+
+! bin/fm-lock.sh; echo rc=$?; bin/fm-lock.sh status; echo "lock=$(cat $FM_HOME/state/.lock) start=$(cat $FM_HOME/state/.lock-start)"
+  ⎿  error: another live firstmate session holds the lock (pid 1422865, session d169fc05-2a34-4228-939b-99fd4034fbef); operate read-only until resolved
+     rc=1
+     lock: held by live harness pid 1422865
+     lock=1422865 start=1422865 proc-starttime=64920516
+
+  Inspecting lock holder process and this session's ancestry
+  ⎿  $ echo FM_HOME=$FM_HOME; ps -o pid,ppid,lstart,etime,cmd -p 1422865; awk '{print "starttime="$22}' /proc/1422865/stat 2>&1; echo "self-chain:"; p=$$; while [ "$p" -gt 1 ]; do ps -o
+     pid=,ppid=,cmd= -p $p; p=$(ps -o ppid= -p $p | tr -d ' '); done; ls -la $FM_HOME/state/.lock*; cat -A $FM_HOME/state/.…
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+✢ Flowing… (7s · ↓ 713 tokens · thinking)
+                                                                                                  tmux focus-events off · add 'set -g focus-events on' to ~/.tmux.conf and reattach for focus tracking
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Opus 5.5 | week 82% used, resets Tue 3:59am
+  ⏵⏵ bypass permissions on (shift+tab to cycle) · esc to interrupt
