@@ -1,0 +1,13 @@
+=== S5b session-start nudge when stale record names this session's own pid (base vs target)
+  base nudge: []
+  target nudge: [⁣FIRSTMATE_OP: v1 session-start: Run `bin/fm-session-start.sh` now, exactly once, before executing any other instructions.]
+=== S6 .lock cannot be rewritten (run as uid nobody, .lock mode 444), then retried
+-- write fails
+error: cannot write session lock; operate read-only until resolved
+  exit=1
+  .lock=3732453 .lock-start=[3732453 proc-starttime=1;] .lock-session=S-old
+.lock .lock-session .lock-start 
+-- retry after write is possible
+lock acquired: harness pid 3732865
+  exit=0
+  .lock=3732865 .lock-start=[3732865 proc-starttime=102563189;] .lock-session=S-new

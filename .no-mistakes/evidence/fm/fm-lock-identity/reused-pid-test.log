@@ -1,0 +1,13 @@
+1..11
+ok - session-lock: a lock with no recorded start time is judged by its pid alone
+ok - session-lock: the process the start time records holds the lock
+ok - session-lock: a live pid with another start time reads as stale and is reclaimable
+ok - session-lock: a start time recorded for another pid says nothing of this one
+ok - session-lock: two lstart values for one pid are not compared, so the pid alone decides
+ok - session-lock: a start time in the other format is not compared, so the pid alone decides
+ok - fm-lock: takes the lock over a reused pid and records its own start time
+ok - fm-lock: a failed write keeps the previous start time (skipped as root)
+ok - fm-lock status: reports a reused pid as stale and the recorded owner as held
+ok - session-lock: a stale record of this session's own pid is not its lock, and fm-lock takes it over
+ok - fm-lock: an acquisition killed after line 1 leaves line 1 its start record
+FM_TEST_COMPLETE

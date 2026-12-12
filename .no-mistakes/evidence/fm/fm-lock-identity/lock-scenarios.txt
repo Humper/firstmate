@@ -1,0 +1,77 @@
+=== S1 reboot: .lock names previous boot's owner pid, now held by a live claude-named process
+-- base (reused pid 3039500, live start proc-starttime=102508603)
+  .lock=3039500 .lock-start=[3039500 proc-starttime=1;] .lock-session=S-old
+  status: lock: held by live harness pid 3039500
+error: another live firstmate session holds the lock (pid 3039500, session S-old); operate read-only until resolved
+  exit=1
+  .lock=3039500 .lock-start=[3039500 proc-starttime=1;] .lock-session=S-old
+-- target (reused pid 3039707, live start proc-starttime=102508640)
+  .lock=3039707 .lock-start=[3039707 proc-starttime=1;] .lock-session=S-old
+  status: lock: stale (pid 3039707 dead, reused, or not a harness)
+lock acquired: harness pid 3039732
+  exit=0
+  .lock=3039732 .lock-start=[3039732 proc-starttime=102508662;] .lock-session=S-new
+=== S3 live recorded owner keeps its lock against a second session
+  .lock=3039948 .lock-start=[3039948 proc-starttime=102508682;] .lock-session=S-old
+  status: lock: held by live harness pid 3039948
+error: another live firstmate session holds the lock (pid 3039948, session S-old); operate read-only until resolved
+  exit=1
+  .lock=3039948 .lock-start=[3039948 proc-starttime=102508682;] .lock-session=S-old
+=== S4 missing / foreign / non-comparable evidence: pid alone decides (refused)
+-- record=none
+  status: lock: held by live harness pid 3040156
+error: another live firstmate session holds the lock (pid 3040156, session S-old); operate read-only until resolved
+  exit=1
+  .lock still 3040156 (planted 3040156)
+-- record=otherpid
+  status: lock: held by live harness pid 3040353
+error: another live firstmate session holds the lock (pid 3040353, session S-old); operate read-only until resolved
+  exit=1
+  .lock still 3040353 (planted 3040353)
+-- record=lstart
+  status: lock: held by live harness pid 3040543
+error: another live firstmate session holds the lock (pid 3040543, session S-old); operate read-only until resolved
+  exit=1
+  .lock still 3040543 (planted 3040543)
+-- record=garbage
+  status: lock: held by live harness pid 3040728
+error: another live firstmate session holds the lock (pid 3040728, session S-old); operate read-only until resolved
+  exit=1
+  .lock still 3040728 (planted 3040728)
+-- record=empty
+  status: lock: held by live harness pid 3040925
+error: another live firstmate session holds the lock (pid 3040925, session S-old); operate read-only until resolved
+  exit=1
+  .lock still 3040925 (planted 3040925)
+-- record=symlink
+  status: lock: held by live harness pid 3041112
+error: another live firstmate session holds the lock (pid 3041112, session S-old); operate read-only until resolved
+  exit=1
+  .lock still 3041112 (planted 3041112)
+-- record=proc-starttime, /proc unreadable to checker
+error: another live firstmate session holds the lock (pid 3041310, session S-old); operate read-only until resolved
+  exit=1
+  .lock still 3041310 (planted 3041310)
+=== S5 new harness is handed the previous owner's OWN pid
+  session pid=3041518 record=[3041518 proc-starttime=1]
+  owned_by_self=no
+  nudge: 
+lock acquired: harness pid 3041518
+  fm-lock exit=0
+  nudge after acquire: []
+  owned_by_self=yes
+  .lock=3041518 .lock-start=[3041518 proc-starttime=102508985;] .lock-session=S-new
+=== S8 status wording, reused vs recorded owner
+  status: lock: stale (pid 3041789 dead, reused, or not a harness)
+  status: lock: held by live harness pid 3041789
+=== S9 resumed session (same trusted id), live line-1 pid outside ancestry, with and without record
+-- record=none old=3041955
+lock acquired: harness pid 3042028
+  exit=0
+  .lock=3042028 .lock-start=[3042028 proc-starttime=102509055;] .lock-session=S-same
+  session pid 3042028
+-- record=own old=3042443
+lock acquired: harness pid 3042447
+  exit=0
+  .lock=3042447 .lock-start=[3042447 proc-starttime=102509116;] .lock-session=S-same
+  session pid 3042447

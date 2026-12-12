@@ -1,0 +1,3 @@
+previous=reused: killed -9 before each of 414 commands of fm-lock.sh (final run rc=0: lock acquired: harness pid 3280356); line1 old=331 new=83 absent=0; line1-without-record=0; next-session-refused=0
+previous=dead: killed -9 before each of 472 commands of fm-lock.sh (final run rc=0: lock acquired: harness pid 3664329); line1 old=389 new=83 absent=0; line1-without-record=0; next-session-refused=0
+previous=absent: killed -9 before each of 284 commands of fm-lock.sh (final run rc=0: lock acquired: harness pid 3888033); line1 old=0 new=79 absent=205; line1-without-record=0; next-session-refused=0

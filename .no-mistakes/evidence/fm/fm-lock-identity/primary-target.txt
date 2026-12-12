@@ -1,0 +1,28 @@
+planted: .lock=3894920 (live process named claude) .lock-start=[3894920 proc-starttime=1]
+stand-in pid / record after real claude startup:
+  .lock=3894926  .lock-start=[3894926 proc-starttime=102578597]  .lock-session=13696040-1538-41ae-99a1-17df538f9374
+  status: lock: held by live harness pid 3894926
+session-start transcript lines:
+pane:
+ ▐▛███▛█   Claude Code v2.1.346
+▝▜██████▀  Opus 5.5
+ ▝▝   ▝▝   /tmp/fm-reuse.2EvNo1/target
+                                                                                                                                                                                    ◐ medium · /effort
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ Try "edit <filepath> to…"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+real claude primary reply:
+ ▐▛███▛█   Claude Code v2.1.346
+▝▜██████▀  Opus 5.5
+ ▝▝   ▝▝   /tmp/fm-reuse.2EvNo1/target
+❯ Do not run any tool or command. Quote verbatim the session-start digest lines in your context about the session lock, then stop.
+● Captain, these are the session lock lines from the digest preview in my context:
+  LOCK
+  --------------------------------------------------------------------------------
+  lock acquired: harness pid 3894926
+  And from the supervision block's "Current state":
+  - Lock: held by this session; this session owns normal supervision unless away mode says otherwise.
+  Only the first 2KB of the digest is in my context, so any later lock lines in the full saved output are not included here.
+✻ Churned for 2s · done 1:09 PM
+❯ 

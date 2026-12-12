@@ -1,0 +1,40 @@
+planted: .lock=3894905 (live process named claude) .lock-start=[3894905 proc-starttime=1]
+stand-in pid / record after real claude startup:
+  .lock=3894905  .lock-start=[3894905 proc-starttime=1]  .lock-session=S-previous-boot
+  status: lock: held by live harness pid 3894905
+session-start transcript lines:
+pane:
+ ▐▛███▛█   Claude Code v2.1.346
+▝▜██████▀  Opus 5.5
+ ▝▝   ▝▝   /tmp/fm-reuse.2EvNo1/base
+                                                                                                                                                                                    ◐ medium · /effort
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ Try "edit <filepath> to…"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+real claude primary reply:
+ ▐▛███▛█   Claude Code v2.1.346
+▝▜██████▀  Opus 5.5
+ ▝▝   ▝▝   /tmp/fm-reuse.2EvNo1/base
+❯ Do not run any tool or command. Quote verbatim the session-start digest lines in your context about the session lock, then stop.
+● Captain, these are the session lock lines from the digest preview in my context:
+  LOCK
+  --------------------------------------------------------------------------------
+  error: another live firstmate session holds the lock (pid 3894905, session S-previous-boot); operate read-only until resolved
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ●  READ-ONLY SESSION - FLEET LOCK OWNERSHIP WAS NOT VERIFIED
+  ●  error: another live firstmate session holds the lock (pid 3894905, session S-previous-boot); operate read-only until resolved
+  ●  Skipping every mutating step: stale Herdr child cleanup,
+  ●  secondmate convergence, secondmate liveness, pending remote handoff retry,
+  ●  X-mode artifacts, fleet sync, and wake-queue drain. Detect-only bootstrap
+  ●  diagnostics and the rest of this read-only-safe digest still ran below.
+  ●  Operate read-only until this resolves - do not spawn, steer, merge, or
+  ●  otherwise mutate fleet state from this session.
+  ●━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  WAKE QUEUE
+  --------------------------------------------------------------------------------
+  skipped (read-only session) - 0 record(s) remain queued because this session lacks verified fleet-lock ownership.
+  - Lock: read-only; do not drain, arm, spawn, steer, merge, or repair fleet state here.
+  Only the first 2KB of the 13.4KB digest is in my context, so any later lock lines are not quoted here.
+✻ Baked for 5s · done 1:09 PM
+❯ 
