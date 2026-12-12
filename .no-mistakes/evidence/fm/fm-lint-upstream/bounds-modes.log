@@ -1,0 +1,71 @@
+
+### 1. auto on a host that cannot apply the limit (clean file)
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: bounds not applied: per-root memory limit FM_LINT_ROOT_MEMORY_KIB=12582912 KiB is not enforceable on this host (ulimit -v).
+fm-lint.sh: linting unbounded under FM_LINT_REQUIRE_BOUNDS=auto.
+exit=0
+meta	bounds_enforced	0
+
+### 2. auto on that host still fails on a real finding
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: bounds not applied: per-root memory limit FM_LINT_ROOT_MEMORY_KIB=12582912 KiB is not enforceable on this host (ulimit -v).
+fm-lint.sh: linting unbounded under FM_LINT_REQUIRE_BOUNDS=auto.
+
+In /tmp/tmp.zjJNGdiQdj/dirty.sh line 2:
+echo $1
+     ^-- SC2086 (info): Double quote to prevent globbing and word splitting.
+
+Did you mean:
+echo "$1"
+
+For more information:
+  https://www.shellcheck.net/wiki/SC2086 -- Double quote to prevent globbing ...
+exit=1
+
+### 3. explicit 1 on that host refuses
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: bounds required but per-root memory limit FM_LINT_ROOT_MEMORY_KIB=12582912 KiB is not enforceable on this host (ulimit -v).
+fm-lint.sh: refusing to lint uncapped under FM_LINT_REQUIRE_BOUNDS=1.
+exit=2
+
+### 4. unset on that host: unbounded, silent
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+exit=0
+
+### 5. auto on this host: bounded
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+exit=0
+meta	bounds_enforced	1
+
+### 6. unset on this host: unbounded as before
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+exit=0
+meta	bounds_enforced	0
+
+### 7. auto still rejects an invalid bound
+fm-lint.sh: ShellCheck 0.11.0 (pinned 0.11.0)
+fm-lint.sh: full ShellCheck extended analysis enabled
+fm-lint.sh: FM_LINT_ROOT_MEMORY_KIB must be a positive integer, got abc.
+exit=2
+
+### 8. gate command, contributor value unset
+fm-lint received FM_LINT_REQUIRE_BOUNDS=[auto]
+exit=0
+
+### 8. gate command, contributor value 1
+fm-lint received FM_LINT_REQUIRE_BOUNDS=[1]
+exit=0
+
+### 8. gate command, contributor value 0
+fm-lint received FM_LINT_REQUIRE_BOUNDS=[0]
+exit=0
+
+### 8. gate command, contributor value auto
+fm-lint received FM_LINT_REQUIRE_BOUNDS=[auto]
+exit=0

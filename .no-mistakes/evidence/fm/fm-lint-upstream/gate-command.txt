@@ -1,0 +1,1 @@
+FM_LINT_REQUIRE_BOUNDS=${FM_LINT_REQUIRE_BOUNDS:-auto} bin/fm-lint.sh && bash tests/fm-pi-primary-types.test.sh
